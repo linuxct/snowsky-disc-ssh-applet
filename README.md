@@ -4,7 +4,7 @@ Install [Dropbear](https://matt.ucc.asn.au/dropbear/dropbear.html) on the SNOWSK
 
 ## Install
 
-1. Extract `DiscSSH.zip` onto the card.
+1. Download [DiscSSH.zip](https://github.com/linuxct/snowsky-disc-ssh-applet/releases/latest/download/DiscSSH.zip) from the latest [GitHub release](https://github.com/linuxct/snowsky-disc-ssh-applet/releases/latest) and extract it onto the card. Choose `DiscSSH.zip` under **Assets**, not **Source code (zip)**.
 2. Copy your **public** Ed25519 key (usually `~/.ssh/id_ed25519.pub`) to `DiscSSH/owner.pub`, beside `app.json`. Never copy your private key.
 3. Open `DiscSSH` in the DISC's file browser, install the app and launch it.
 4. Check the key fingerprint, press Play, then Volume Up to confirm. Return to the player and connect to Wi-Fi.
@@ -27,7 +27,7 @@ To stop SSH and delete the installed keys, open Disc SSH, press Volume Down, the
 
 ## Build
 
-On Linux, use the Ingenic `mips-gcc720-glibc229` toolchain with `mips-linux-gnu-gcc` on your `PATH`. You'll also need Make, curl, tar, bzip2, zip, unzip and squashfs-tools.
+On Linux, use the [Ingenic `mips-gcc720-glibc229` toolchain](https://github.com/ballaswag/k1-discovery/releases/download/1.0.0/mips-gcc720-glibc229.tar.gz) with `mips-linux-gnu-gcc` on your `PATH`. You'll also need Make, curl, tar, bzip2, zip, unzip and squashfs-tools.
 
 ```sh
 make -j4
@@ -36,3 +36,5 @@ make -j4
 This downloads and verifies Dropbear, the [DISC SDK](https://github.com/linuxct/snowsky-disc-sdk) and [firmware 2.73](https://github.com/linuxct/snowsky-disc-firmware-archive/releases/tag/2.73). Output: `DiscSSH.zip`.
 
 Optional: `make boot` builds a **modified 2.73 rootfs** with a startup script for the matching Dropbear build. This is not an OTA ZIP. It does not flash your device. Stock firmware updates can replace the script.
+
+GitHub Actions builds the app on pushes to `main`. Pushing a version tag such as `v0.1.0` publishes `DiscSSH.zip` and `DiscSSH.zip.sha256` to GitHub Releases.
