@@ -1,0 +1,47 @@
+#!/bin/sh
+# Disc SSH: disabled until the owner installs it in the app.
+set -eu
+PATH=/bin:/usr/bin:/sbin:/usr/sbin
+export PATH
+unset LD_LIBRARY_PATH LD_PRELOAD
+umask 077
+dir=/usr/data/disc-ssh
+bin=$dir/dropbearmulti
+pidfile=/run/disc-ssh.pid
+
+running() {
+    [ -s "$pidfile" ] || return 1
+    read -r pid < "$pidfile" || return 1
+    case "$pid" in ''|*[!0-9]*) return 1 ;; esac
+    [ "$(readlink "/proc/$pid/exe")" = "$bin" ]
+}
+
+case "$1" in
+    start)
+        [ -f "$dir/enabled" ] || exit 0
+        [ ! -L "$dir" ] && [ -s "$dir/authorized_keys" ] && [ -s "$dir/host" ] || exit 1
+        [ "$(sha256sum "$bin")" = '@DIGEST@  /usr/data/disc-ssh/dropbearmulti' ] || exit 1
+        running && exit 0
+        rm -f "$pidfile"
+        cd /
+        "$bin" dropbear -s -G root -p 2222 -I 900 -r "$dir/host" -D "$dir" -P "$pidfile" </dev/null >/dev/null
+        # Dropbear binds before daemonizing; its child then writes the PID.
+        for i in 1 2 3 4 5 6 7 8 9 10; do
+            [ -s "$pidfile" ] && exit 0
+            usleep 100000
+        done
+        exit 1 ;;
+    stop)
+        if running; then kill "$pid"; fi ;;
+    remove)
+        [ ! -L "$dir" ] || exit 1
+        rm -f "$dir/enabled" "$dir/authorized_keys"
+        # Close only this installation's listener and SSH sessions.
+        for proc in /proc/[0-9]*; do
+            [ "$(readlink "$proc/exe" 2>/dev/null)" = "$bin" ] || continue
+            kill "${proc##*/}" 2>/dev/null || :
+        done
+        rm -f "$pidfile" "$dir/host" "$dir/host.pub" "$bin"
+        rmdir "$dir" ;;
+    *) exit 1 ;;
+esac

@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "name": "Disc SSH",
+  "executable": "discssh"
+}

@@ -1,0 +1,9 @@
+/.build/
+/card/
+/boot-2.73/
+/DiscSSH.zip
+owner.pub
+authorized_keys
+id_ed25519*
+*.pem
+*.key
