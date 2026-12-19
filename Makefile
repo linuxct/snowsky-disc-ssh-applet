@@ -61,15 +61,15 @@ $(APP)/discssh: app.c payload.S $(HOOK) .build/dropbearmulti $(SDK)/.ready $(LIB
 	$(CC) $(ABI) -Os -Wall -Wextra -Werror -D_FILE_OFFSET_BITS=64 -I$(SDK)/include \
 		app.c payload.S $(SDK)/display.c -Wl,-rpath-link,$(LIB) -L$(LIB) -l:libdisc_hw.so.1 -l:libcrypto.so.1.1 -s -o $@
 
-DiscSSH.zip: $(APP)/discssh app.json
-	cp app.json $(APP)/
+DiscSSH.zip: $(APP)/discssh app.json icon.png
+	cp app.json icon.png $(APP)/
 	cp .build/$(DB)/LICENSE $(APP)/Dropbear-LICENSE
 	rm -f $@
-	cd card && zip -q ../$@ DiscSSH/{app.json,discssh,Dropbear-LICENSE}
+	cd card && zip -q ../$@ DiscSSH/{app.json,icon.png,discssh,Dropbear-LICENSE}
 
 boot: $(HOOK) $(SQ) build-boot.sh | $(OUT)
 	bash build-boot.sh $(SQ) $(HOOK) $(OUT)
 
 clean:
 	rm -rf .build $(OUT)
-	rm -f $(APP)/{app.json,discssh,Dropbear-LICENSE} DiscSSH.zip
+	rm -f $(APP)/{app.json,icon.png,discssh,Dropbear-LICENSE} DiscSSH.zip
