@@ -43,3 +43,7 @@ This downloads and verifies Dropbear, the [DISC SDK](https://github.com/linuxct/
 Optional: `make boot` builds a **modified 2.73 rootfs** with a startup script for the matching Dropbear build. This is not an OTA ZIP. It does not flash your device. Stock firmware updates can replace the script.
 
 GitHub Actions builds the app on pushes to `main`. Pushing a version tag such as `v0.1.0` publishes `disc-ssh.zip` and `disc-ssh.zip.sha256` to GitHub Releases.
+
+## License
+
+Disc SSH is licensed under the [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE). Dropbear retains its own license, included in the ZIP as `Dropbear-LICENSE`.
