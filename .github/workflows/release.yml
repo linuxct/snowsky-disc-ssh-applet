@@ -30,27 +30,27 @@ jobs:
           tar xzf mips-gcc720-glibc229.tar.gz
           echo "$PWD/mips-gcc720-glibc229/bin" >> "$GITHUB_PATH"
 
-      - name: Build and verify DiscSSH.zip
+      - name: Build and verify disc-ssh.zip
         shell: bash
         run: |
           make -j"$(nproc)"
-          unzip -t DiscSSH.zip
-          diff -u <(printf '%s\n' disc-ssh/{Dropbear-LICENSE,app.json,discssh,icon.png}) <(unzip -Z1 DiscSSH.zip | LC_ALL=C sort)
-          unzip -p DiscSSH.zip disc-ssh/discssh > "$RUNNER_TEMP/discssh"
+          unzip -t disc-ssh.zip
+          diff -u <(printf '%s\n' disc-ssh/{Dropbear-LICENSE,app.json,discssh,icon.png}) <(unzip -Z1 disc-ssh.zip | LC_ALL=C sort)
+          unzip -p disc-ssh.zip disc-ssh/discssh > "$RUNNER_TEMP/discssh"
           for binary in "$RUNNER_TEMP/discssh" .build/dropbearmulti; do
             readelf -h "$binary" | grep -F 'little endian'
             readelf -h "$binary" | grep -F 'nan2008, o32, mips32r2'
             readelf -l "$binary" | grep -F '/lib/ld-linux-mipsn8.so.1'
           done
-          sha256sum DiscSSH.zip > DiscSSH.zip.sha256
+          sha256sum disc-ssh.zip > disc-ssh.zip.sha256
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: DiscSSH
+          name: disc-ssh
           if-no-files-found: error
           path: |
-            DiscSSH.zip
-            DiscSSH.zip.sha256
+            disc-ssh.zip
+            disc-ssh.zip.sha256
 
   release:
     if: github.ref_type == 'tag' && !github.event.deleted
@@ -62,12 +62,12 @@ jobs:
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: DiscSSH
+          name: disc-ssh
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          sha256sum -c DiscSSH.zip.sha256
+          sha256sum -c disc-ssh.zip.sha256
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
             --verify-tag --title "Disc SSH $GITHUB_REF_NAME" --generate-notes \
-            DiscSSH.zip DiscSSH.zip.sha256
+            disc-ssh.zip disc-ssh.zip.sha256

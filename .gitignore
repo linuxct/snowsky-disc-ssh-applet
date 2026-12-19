@@ -1,7 +1,8 @@
 /.build/
 /card/
 /boot-2.73/
-/DiscSSH.zip
+/disc-ssh.zip
+/disc-ssh.zip.sha256
 owner.pub
 authorized_keys
 id_ed25519*

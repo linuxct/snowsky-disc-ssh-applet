@@ -1,10 +1,13 @@
-# Disc SSH
+<p align="center">
+  <img src="icon.png" alt="Disc SSH icon" width="64" height="64">
+</p>
+<h1 align="center">Disc SSH</h1>
 
 Install [Dropbear](https://matt.ucc.asn.au/dropbear/dropbear.html) on the SNOWSKY DISC from a microSD card. Tested on firmware 2.73. No flashing required.
 
 ## Install
 
-1. Download [DiscSSH.zip](https://github.com/linuxct/snowsky-disc-ssh-applet/releases/latest/download/DiscSSH.zip) from the latest [GitHub release](https://github.com/linuxct/snowsky-disc-ssh-applet/releases/latest) and extract it onto the card. Choose `DiscSSH.zip` under **Assets**, not **Source code (zip)**.
+1. Download [disc-ssh.zip](https://github.com/linuxct/snowsky-disc-ssh-applet/releases/latest/download/disc-ssh.zip) from the latest [GitHub release](https://github.com/linuxct/snowsky-disc-ssh-applet/releases/latest) and extract it onto the card. Choose `disc-ssh.zip` under **Assets**, not **Source code (zip)**.
 2. Copy your **public** Ed25519 key (usually `~/.ssh/id_ed25519.pub`) to `disc-ssh/owner.pub`, beside `app.json`. Never copy your private key.
 3. Open `disc-ssh` in the DISC's file browser, install the app and launch it.
 4. Check the key fingerprint, press Play, then Volume Up to confirm. Return to the player and connect to Wi-Fi.
@@ -35,8 +38,8 @@ On Linux, use the [Ingenic `mips-gcc720-glibc229` toolchain](https://github.com/
 make -j4
 ```
 
-This downloads and verifies Dropbear, the [DISC SDK](https://github.com/linuxct/snowsky-disc-sdk) and [firmware 2.73](https://github.com/linuxct/snowsky-disc-firmware-archive/releases/tag/2.73). Output: `DiscSSH.zip`.
+This downloads and verifies Dropbear, the [DISC SDK](https://github.com/linuxct/snowsky-disc-sdk) and [firmware 2.73](https://github.com/linuxct/snowsky-disc-firmware-archive/releases/tag/2.73). Output: `disc-ssh.zip`.
 
 Optional: `make boot` builds a **modified 2.73 rootfs** with a startup script for the matching Dropbear build. This is not an OTA ZIP. It does not flash your device. Stock firmware updates can replace the script.
 
-GitHub Actions builds the app on pushes to `main`. Pushing a version tag such as `v0.1.0` publishes `DiscSSH.zip` and `DiscSSH.zip.sha256` to GitHub Releases.
+GitHub Actions builds the app on pushes to `main`. Pushing a version tag such as `v0.1.0` publishes `disc-ssh.zip` and `disc-ssh.zip.sha256` to GitHub Releases.

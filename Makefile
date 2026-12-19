@@ -14,7 +14,7 @@ HOOK := .build/S97disc-ssh
 OUT := boot-2.73
 
 .PHONY: all boot clean
-all: DiscSSH.zip
+all: disc-ssh.zip
 
 .build $(APP) $(OUT):
 	mkdir -p $@
@@ -61,7 +61,7 @@ $(APP)/discssh: app.c payload.S $(HOOK) .build/dropbearmulti $(SDK)/.ready $(LIB
 	$(CC) $(ABI) -Os -Wall -Wextra -Werror -D_FILE_OFFSET_BITS=64 -I$(SDK)/include \
 		app.c payload.S $(SDK)/display.c -Wl,-rpath-link,$(LIB) -L$(LIB) -l:libdisc_hw.so.1 -l:libcrypto.so.1.1 -s -o $@
 
-DiscSSH.zip: $(APP)/discssh app.json icon.png
+disc-ssh.zip: $(APP)/discssh app.json icon.png
 	cp app.json icon.png $(APP)/
 	cp .build/$(DB)/LICENSE $(APP)/Dropbear-LICENSE
 	rm -f $@
@@ -72,4 +72,4 @@ boot: $(HOOK) $(SQ) build-boot.sh | $(OUT)
 
 clean:
 	rm -rf .build $(OUT)
-	rm -f $(APP)/{app.json,icon.png,discssh,Dropbear-LICENSE} DiscSSH.zip
+	rm -f $(APP)/{app.json,icon.png,discssh,Dropbear-LICENSE} disc-ssh.zip disc-ssh.zip.sha256
