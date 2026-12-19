@@ -8,7 +8,7 @@ ABI := -EL -march=mips32r2 -mabi=32 -mhard-float -mfp64 -mnan=2008
 ROOTFS ?= .build/root
 LIB := $(ROOTFS)/usr/lib
 DB := dropbear-2026.95
-APP := card/DiscSSH
+APP := card/disc-ssh
 SQ := .build/stock.squashfs
 HOOK := .build/S97disc-ssh
 OUT := boot-2.73
@@ -65,7 +65,7 @@ DiscSSH.zip: $(APP)/discssh app.json icon.png
 	cp app.json icon.png $(APP)/
 	cp .build/$(DB)/LICENSE $(APP)/Dropbear-LICENSE
 	rm -f $@
-	cd card && zip -q ../$@ DiscSSH/{app.json,icon.png,discssh,Dropbear-LICENSE}
+	cd card && zip -q ../$@ $(notdir $(APP))/{app.json,icon.png,discssh,Dropbear-LICENSE}
 
 boot: $(HOOK) $(SQ) build-boot.sh | $(OUT)
 	bash build-boot.sh $(SQ) $(HOOK) $(OUT)

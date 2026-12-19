@@ -5,9 +5,11 @@ Install [Dropbear](https://matt.ucc.asn.au/dropbear/dropbear.html) on the SNOWSK
 ## Install
 
 1. Download [DiscSSH.zip](https://github.com/linuxct/snowsky-disc-ssh-applet/releases/latest/download/DiscSSH.zip) from the latest [GitHub release](https://github.com/linuxct/snowsky-disc-ssh-applet/releases/latest) and extract it onto the card. Choose `DiscSSH.zip` under **Assets**, not **Source code (zip)**.
-2. Copy your **public** Ed25519 key (usually `~/.ssh/id_ed25519.pub`) to `DiscSSH/owner.pub`, beside `app.json`. Never copy your private key.
-3. Open `DiscSSH` in the DISC's file browser, install the app and launch it.
+2. Copy your **public** Ed25519 key (usually `~/.ssh/id_ed25519.pub`) to `disc-ssh/owner.pub`, beside `app.json`. Never copy your private key.
+3. Open `disc-ssh` in the DISC's file browser, install the app and launch it.
 4. Check the key fingerprint, press Play, then Volume Up to confirm. Return to the player and connect to Wi-Fi.
+
+Upgrading from `DiscSSH/`? Remove the old launcher entry before installing from `disc-ssh/`. The DISC registers apps by path. Removing the entry does not delete your installed SSH keys.
 
 ```sh
 ssh -p 2222 root@<disc-ip>

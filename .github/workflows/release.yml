@@ -35,8 +35,8 @@ jobs:
         run: |
           make -j"$(nproc)"
           unzip -t DiscSSH.zip
-          diff -u <(printf '%s\n' DiscSSH/{Dropbear-LICENSE,app.json,discssh,icon.png}) <(unzip -Z1 DiscSSH.zip | LC_ALL=C sort)
-          unzip -p DiscSSH.zip DiscSSH/discssh > "$RUNNER_TEMP/discssh"
+          diff -u <(printf '%s\n' disc-ssh/{Dropbear-LICENSE,app.json,discssh,icon.png}) <(unzip -Z1 DiscSSH.zip | LC_ALL=C sort)
+          unzip -p DiscSSH.zip disc-ssh/discssh > "$RUNNER_TEMP/discssh"
           for binary in "$RUNNER_TEMP/discssh" .build/dropbearmulti; do
             readelf -h "$binary" | grep -F 'little endian'
             readelf -h "$binary" | grep -F 'nan2008, o32, mips32r2'
