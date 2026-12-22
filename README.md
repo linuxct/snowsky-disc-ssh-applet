@@ -32,6 +32,10 @@ Dropbear and its keys stay in `/usr/data/disc-ssh`. **On stock firmware, reopen 
 
 Choose **Remove SSH** and confirm to stop SSH and delete both installed keys. Removing the launcher entry alone won't do this. To change keys, remove SSH first, then install again.
 
+## Screenshots
+
+![Disc SSH LVGL screens in QEMU: key setup, installation, owner and host fingerprints, connection help, startup and removal](previews/pages.png)
+
 ## Build
 
 On Linux, use the [Ingenic `mips-gcc720-glibc229` toolchain](https://github.com/ballaswag/k1-discovery/releases/download/1.0.0/mips-gcc720-glibc229.tar.gz) with `mips-linux-gnu-gcc` on your `PATH`. You'll also need Make, CMake, Git, curl, tar, bzip2, zip, unzip, squashfs-tools and Python with FontTools.
