@@ -20,7 +20,10 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y squashfs-tools zip unzip
+          sudo apt-get install -y squashfs-tools zip unzip cmake python3-venv qemu-user-static
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install fonttools==4.69.1
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
 
       - name: Install Ingenic MIPS toolchain
         working-directory: ${{ runner.temp }}
@@ -35,13 +38,16 @@ jobs:
         run: |
           make -j"$(nproc)"
           unzip -t disc-ssh.zip
-          diff -u <(printf '%s\n' disc-ssh/{Dropbear-LICENSE,app.json,discssh,icon.png}) <(unzip -Z1 disc-ssh.zip | LC_ALL=C sort)
+          diff -u <(printf '%s\n' disc-ssh/{Dropbear-LICENSE,app.json,discssh,icon.png,licenses/{FTL.TXT,LICENSE,LVGL.txt,OFL.txt,lv_drivers.txt}}) <(unzip -Z1 disc-ssh.zip | LC_ALL=C sort)
           unzip -p disc-ssh.zip disc-ssh/discssh > "$RUNNER_TEMP/discssh"
           for binary in "$RUNNER_TEMP/discssh" .build/dropbearmulti; do
             readelf -h "$binary" | grep -F 'little endian'
             readelf -h "$binary" | grep -F 'nan2008, o32, mips32r2'
             readelf -l "$binary" | grep -F '/lib/ld-linux-mipsn8.so.1'
           done
+          qemu-mipsel-static -cpu P5600 -L "$(mips-linux-gnu-gcc -print-sysroot)" \
+            -E LD_LIBRARY_PATH="$PWD/.build/root/usr/lib" "$RUNNER_TEMP/discssh" --preview > "$RUNNER_TEMP/frame.ppm"
+          test "$(stat -c %s "$RUNNER_TEMP/frame.ppm")" -eq 388815
           sha256sum disc-ssh.zip > disc-ssh.zip.sha256
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
