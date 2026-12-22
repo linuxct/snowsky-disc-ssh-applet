@@ -39,14 +39,16 @@ jobs:
           make -j"$(nproc)"
           unzip -t disc-ssh.zip
           diff -u <(printf '%s\n' disc-ssh/{Dropbear-LICENSE,app.json,discssh,icon.png,licenses/{FTL.TXT,LICENSE,LVGL.txt,OFL.txt,lv_drivers.txt}}) <(unzip -Z1 disc-ssh.zip | LC_ALL=C sort)
-          unzip -p disc-ssh.zip disc-ssh/discssh > "$RUNNER_TEMP/discssh"
-          for binary in "$RUNNER_TEMP/discssh" .build/dropbearmulti; do
+          unzip -q disc-ssh.zip -d "$RUNNER_TEMP/package"
+          app="$RUNNER_TEMP/package/disc-ssh/discssh"
+          test -x "$app"
+          for binary in "$app" .build/dropbearmulti; do
             readelf -h "$binary" | grep -F 'little endian'
             readelf -h "$binary" | grep -F 'nan2008, o32, mips32r2'
             readelf -l "$binary" | grep -F '/lib/ld-linux-mipsn8.so.1'
           done
           qemu-mipsel-static -cpu P5600 -L "$(mips-linux-gnu-gcc -print-sysroot)" \
-            -E LD_LIBRARY_PATH="$PWD/.build/root/usr/lib" "$RUNNER_TEMP/discssh" --preview > "$RUNNER_TEMP/frame.ppm"
+            -E LD_LIBRARY_PATH="$PWD/.build/root/usr/lib" "$app" --preview > "$RUNNER_TEMP/frame.ppm"
           test "$(stat -c %s "$RUNNER_TEMP/frame.ppm")" -eq 388815
           sha256sum disc-ssh.zip > disc-ssh.zip.sha256
 
